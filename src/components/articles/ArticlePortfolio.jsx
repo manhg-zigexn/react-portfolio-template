@@ -1,20 +1,15 @@
 import "./ArticlePortfolio.scss"
-import React, {useEffect, useState} from 'react'
+import React, { useRef, useState } from 'react'
 import Article from "/src/components/articles/base/Article.jsx"
 import Transitionable from "/src/components/capabilities/Transitionable.jsx"
-import {useViewport} from "/src/providers/ViewportProvider.jsx"
-import {useConstants} from "/src/hooks/constants.js"
+import { useViewport } from "/src/providers/ViewportProvider.jsx"
+import { useConstants } from "/src/hooks/constants.js"
 import AvatarView from "/src/components/generic/AvatarView.jsx"
-import {Tag, Tags} from "/src/components/generic/Tags.jsx"
+import { Tag, Tags } from "/src/components/generic/Tags.jsx"
 import ArticleItemPreviewMenu from "/src/components/articles/partials/ArticleItemPreviewMenu.jsx"
-import {useLanguage} from "/src/providers/LanguageProvider.jsx"
+import { useLanguage } from "/src/providers/LanguageProvider.jsx"
+import { filterPortfolioItems, useDebounce } from "/src/hooks/portfolioSearch.js"
 
-/**
- * @param {ArticleDataWrapper} dataWrapper
- * @param {Number} id
- * @return {JSX.Element}
- * @constructor
- */
 function ArticlePortfolio({ dataWrapper, id }) {
     const [selectedItemCategoryId, setSelectedItemCategoryId] = useState(null)
 
@@ -31,20 +26,18 @@ function ArticlePortfolio({ dataWrapper, id }) {
     )
 }
 
-/**
- * @param {ArticleDataWrapper} dataWrapper
- * @param {String} selectedItemCategoryId
- * @return {JSX.Element}
- * @constructor
- */
 function ArticlePortfolioItems({ dataWrapper, selectedItemCategoryId }) {
     const constants = useConstants()
     const language = useLanguage()
     const viewport = useViewport()
 
-    const filteredItems = dataWrapper.getOrderedItemsFilteredBy(selectedItemCategoryId)
-    const customBreakpoint = viewport.getCustomBreakpoint(constants.SWIPER_BREAKPOINTS_FOR_THREE_SLIDES)
+    const [searchQuery, setSearchQuery] = useState('')
+    const debouncedQuery = useDebounce(searchQuery, 300)
 
+    const categoryItems = dataWrapper.getOrderedItemsFilteredBy(selectedItemCategoryId)
+    const filteredItems = filterPortfolioItems(categoryItems, debouncedQuery)
+
+    const customBreakpoint = viewport.getCustomBreakpoint(constants.SWIPER_BREAKPOINTS_FOR_THREE_SLIDES)
     const itemsPerRow = customBreakpoint?.slidesPerView || 1
     const itemsPerRowClass = `article-portfolio-items-${itemsPerRow}-per-row`
 
@@ -52,37 +45,94 @@ function ArticlePortfolioItems({ dataWrapper, selectedItemCategoryId }) {
         selectedItemCategoryId + "-" + language.getSelectedLanguage()?.id :
         language.getSelectedLanguage()?.id
 
-    if(dataWrapper.categories?.length) {
-        return (
-            <Transitionable id={dataWrapper.uniqueId}
-                            refreshFlag={refreshFlag}
-                            delayBetweenItems={100}
-                            animation={Transitionable.Animations.POP}
-                            className={`article-portfolio-items ${itemsPerRowClass}`}>
-                {filteredItems.map((itemWrapper, key) => (
-                    <ArticlePortfolioItem itemWrapper={itemWrapper}
-                                          key={key}/>
-                ))}
-            </Transitionable>
-        )
-    }
-    else {
-        return (
-            <div className={`article-portfolio-items ${itemsPerRowClass} mb-3 mb-lg-2`}>
-                {filteredItems.map((itemWrapper, key) => (
-                    <ArticlePortfolioItem itemWrapper={itemWrapper}
-                                          key={key}/>
-                ))}
-            </div>
-        )
-    }
+    return (
+        <>
+            <ArticlePortfolioSearch
+                value={searchQuery}
+                onChange={setSearchQuery}
+                resultCount={filteredItems.length}
+            />
+
+            {filteredItems.length === 0 && debouncedQuery.trim() ? (
+                <ArticlePortfolioEmptyState onClear={() => setSearchQuery('')}/>
+            ) : dataWrapper.categories?.length ? (
+                <Transitionable id={dataWrapper.uniqueId}
+                                refreshFlag={refreshFlag + "-" + debouncedQuery}
+                                delayBetweenItems={100}
+                                animation={Transitionable.Animations.POP}
+                                className={`article-portfolio-items ${itemsPerRowClass}`}>
+                    {filteredItems.map((itemWrapper, key) => (
+                        <ArticlePortfolioItem itemWrapper={itemWrapper} key={key}/>
+                    ))}
+                </Transitionable>
+            ) : (
+                <div className={`article-portfolio-items ${itemsPerRowClass} mb-3 mb-lg-2`}>
+                    {filteredItems.map((itemWrapper, key) => (
+                        <ArticlePortfolioItem itemWrapper={itemWrapper} key={key}/>
+                    ))}
+                </div>
+            )}
+        </>
+    )
 }
 
-/**
- * @param {ArticleItemDataWrapper} itemWrapper
- * @return {JSX.Element}
- * @constructor
- */
+function ArticlePortfolioSearch({ value, onChange, resultCount }) {
+    const inputRef = useRef(null)
+
+    const handleClear = () => {
+        onChange('')
+        inputRef.current?.focus()
+    }
+
+    return (
+        <div className="article-portfolio-search" role="search">
+            <span className="article-portfolio-search-icon" aria-hidden="true">
+                <i className="fa-solid fa-magnifying-glass"/>
+            </span>
+            <input
+                ref={inputRef}
+                type="search"
+                className="article-portfolio-search-input"
+                placeholder="Search by title, tag, or description..."
+                aria-label="Search projects by title, tag, or description"
+                value={value}
+                onChange={e => onChange(e.target.value)}
+            />
+            {value && (
+                <button
+                    type="button"
+                    className="article-portfolio-search-clear"
+                    aria-label="Clear search"
+                    onClick={handleClear}>
+                    <i className="fa-solid fa-xmark"/>
+                </button>
+            )}
+            <span
+                className="visually-hidden"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true">
+                {value.trim() ? `${resultCount} project${resultCount !== 1 ? 's' : ''} found` : ''}
+            </span>
+        </div>
+    )
+}
+
+function ArticlePortfolioEmptyState({ onClear }) {
+    return (
+        <div className="article-portfolio-empty-state">
+            <i className="fa-solid fa-folder-open article-portfolio-empty-state-icon"/>
+            <p className="article-portfolio-empty-state-text">No projects match your search.</p>
+            <button
+                type="button"
+                className="article-portfolio-empty-state-reset btn"
+                onClick={onClear}>
+                Clear search
+            </button>
+        </div>
+    )
+}
+
 function ArticlePortfolioItem({ itemWrapper }) {
     return (
         <div className={`article-portfolio-item`}>
@@ -91,7 +141,6 @@ function ArticlePortfolioItem({ itemWrapper }) {
                         style={itemWrapper.faIconStyle}
                         alt={itemWrapper.imageAlt}
                         className={`article-portfolio-item-avatar`}/>
-
             <ArticlePortfolioItemTitle itemWrapper={itemWrapper}/>
             <ArticlePortfolioItemBody itemWrapper={itemWrapper}/>
             <ArticlePortfolioItemFooter itemWrapper={itemWrapper}/>
@@ -99,28 +148,17 @@ function ArticlePortfolioItem({ itemWrapper }) {
     )
 }
 
-/**
- * @param {ArticleItemDataWrapper} itemWrapper
- * @return {JSX.Element}
- * @constructor
- */
 function ArticlePortfolioItemTitle({ itemWrapper }) {
     return (
         <div className={`article-portfolio-item-title`}>
             <h5 className={`article-portfolio-item-title-main`}
                 dangerouslySetInnerHTML={{__html: itemWrapper.locales.title || itemWrapper.placeholder}}/>
-
             <div className={`article-portfolio-item-title-category text-2`}
-                 dangerouslySetInnerHTML={{__html: itemWrapper.category?.label }}/>
+                 dangerouslySetInnerHTML={{__html: itemWrapper.category?.label}}/>
         </div>
     )
 }
 
-/**
- * @param {ArticleItemDataWrapper} itemWrapper
- * @return {JSX.Element}
- * @constructor
- */
 function ArticlePortfolioItemBody({ itemWrapper }) {
     return (
         <div className={`article-portfolio-item-body`}>
@@ -132,26 +170,18 @@ function ArticlePortfolioItemBody({ itemWrapper }) {
                          className={`article-portfolio-item-body-tag text-1`}/>
                 ))}
             </Tags>
-
             <div className={`article-portfolio-item-body-description text-2`}
                  dangerouslySetInnerHTML={{__html: itemWrapper.locales.text}}/>
         </div>
     )
 }
 
-/**
- * @param {ArticleItemDataWrapper} itemWrapper
- * @return {JSX.Element}
- * @constructor
- */
 function ArticlePortfolioItemFooter({ itemWrapper }) {
     const hasPreview = itemWrapper.preview
     const hasPreviewLinks = itemWrapper.preview?.hasLinks
     const hasScreenshotsOrVideo = itemWrapper.preview?.hasScreenshotsOrYoutubeVideo
-
     const previewMenuAvailable = hasPreview && (hasPreviewLinks || hasScreenshotsOrVideo)
-    if(!previewMenuAvailable)
-        return <></>
+    if (!previewMenuAvailable) return <></>
 
     return (
         <div className={`article-portfolio-item-footer`}>
