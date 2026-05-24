@@ -41,131 +41,100 @@
                 {
                     "id": 1,
                     "img": "",
-                    "faIcon": "fa-solid fa-table-columns",
-                    "faIconColors": {"bg": "", "fill": ""},
+                    "faIcon": "fa-brands fa-php",
+                    "faIconColors": {"bg": "#777BB4", "fill": "#FFFFFF"},
                     "date": {"year": null, "month": null},
                     "link": {"href": "", "tooltipString": ""},
                     "locales": {
-                        "en": {
-                            "title": "{{Website}} design",
-                            "text": "I can bring your best ideas into life and make them a reality!"
-                        },
-                        "es": {
-                            "title": "{{Diseño}} de websites",
-                            "text": "¡Puedo hacer realidad tus mejores ideas y hacerlas reales!"
-                        },
-                        "fr": {
-                            "title": "{{Conception}} de websites",
-                            "text": "Je peux donner vie à vos meilleures idées et les rendre réelles !"
-                        },
-                        "ko": {
-                            "title": "{{웹사이트}} 디자인",
-                            "text": "당신의 최고의 아이디어를 실현하고 현실로 만들 수 있습니다!"
-                        }
+                        "en": {"title": "{{PHP}}", "text": "Primary production language for backend web development."}
                     }
                 },
                 {
                     "id": 2,
                     "img": "",
-                    "faIcon": "fa-solid fa-database",
-                    "faIconColors": {"bg": "", "fill": ""},
+                    "faIcon": "fa-brands fa-golang",
+                    "faIconColors": {"bg": "#00ACD7", "fill": "#FFFFFF"},
                     "date": {"year": null, "month": null},
                     "link": {"href": "", "tooltipString": ""},
                     "locales": {
-                        "en": {
-                            "title": "{{Database}} management",
-                            "text": "I can handle your data effectively and efficiently!"
-                        },
-                        "es": {
-                            "title": "Gestión de {{bases de datos}}",
-                            "text": "¡Puedo manejar sus datos de manera efectiva y eficiente!"
-                        },
-                        "fr": {
-                            "title": "Gestion de {{bases de données}}",
-                            "text": "Je peux gérer vos données de manière efficace et efficiente !"
-                        },
-                        "ko": {
-                            "title": "{{데이터베이스}} 관리",
-                            "text": "데이터를 효과적이고 효율적으로 처리할 수 있습니다. 최고의 관행을 사용하여 데이터베이스를 관리합니다!"
-                        }
+                        "en": {"title": "{{Golang}}", "text": "Building scalable services and high-performance APIs."}
                     }
                 },
                 {
                     "id": 3,
                     "img": "",
-                    "faIcon": "fa-solid fa-mobile-screen-button",
-                    "faIconColors": {"bg": "", "fill": ""},
+                    "faIcon": "fa-brands fa-html5",
+                    "faIconColors": {"bg": "#E34F26", "fill": "#FFFFFF"},
                     "date": {"year": null, "month": null},
                     "link": {"href": "", "tooltipString": ""},
                     "locales": {
-                        "en": {
-                            "title": "{{App}} creation",
-                            "text": "I can make creative and innovative apps!"
-                        },
-                        "es": {
-                            "title": "Creación de {{aplicaciones}}",
-                            "text": "¡Puedo hacer aplicaciones creativas e innovadoras!"
-                        },
-                        "fr": {
-                            "title": "Création {{d'applications}}",
-                            "text": "Je peux créer des applications créatives et innovantes !"
-                        },
-                        "ko": {
-                            "title": "{{앱}} 제작",
-                            "text": "창의적이고 혁신적인 앱을 만들 수 있습니다!"
-                        }
+                        "en": {"title": "{{HTML5}}", "text": "Semantic markup and accessible web page structure."}
                     }
                 },
                 {
                     "id": 4,
                     "img": "",
-                    "faIcon": "fa-solid fa-window-restore",
-                    "faIconColors": {"bg": "", "fill": ""},
+                    "faIcon": "fa-brands fa-css3-alt",
+                    "faIconColors": {"bg": "#1572B6", "fill": "#FFFFFF"},
                     "date": {"year": null, "month": null},
                     "link": {"href": "", "tooltipString": ""},
                     "locales": {
-                        "en": {
-                            "title": "{{REST}} APIs",
-                            "text": "I can build API services!"
-                        },
-                        "es": {
-                            "title": "APIs {{REST}}",
-                            "text": "¡Puedo construir servicios API!"
-                        },
-                        "fr": {
-                            "title": "APIs {{REST}}",
-                            "text": "Je peux créer des services API !"
-                        },
-                        "ko": {
-                            "title": "{{REST}} API",
-                            "text": "API 서비스를 구축할 수 있습니다!"
-                        }
+                        "en": {"title": "{{CSS3}}", "text": "Styling, responsive layouts, and modern UI design."}
                     }
                 },
                 {
                     "id": 5,
                     "img": "",
-                    "faIcon": "fa-solid fa-lock",
-                    "faIconColors": {"bg": "", "fill": ""},
+                    "faIcon": "fa-brands fa-js",
+                    "faIconColors": {"bg": "#F7DF1E", "fill": "#333333"},
                     "date": {"year": null, "month": null},
                     "link": {"href": "", "tooltipString": ""},
                     "locales": {
-                        "en": {
-                            "title": "Information {{Security}}",
-                            "text": "Security is my middle name!"
-                        },
-                        "es": {
-                            "title": "{{Seguridad}} Informática",
-                            "text": "¡La seguridad es mi segundo nombre!"
-                        },
-                        "fr": {
-                            "title": "{{Sécurité}} Informatique",
-                            "text": "La sécurité est mon deuxième prénom !"
-                        },
-                        "ko": {
-                            "title": "{{정보}} 보안",
-                            "text": "보안은 내 중간 이름입니다!"
-                        }
+                        "en": {"title": "{{JavaScript}}", "text": "Frontend interactivity and browser-side application logic."}
+                    }
+                },
+                {
+                    "id": 6,
+                    "img": "",
+                    "faIcon": "fa-brands fa-google",
+                    "faIconColors": {"bg": "#4285F4", "fill": "#FFFFFF"},
+                    "date": {"year": null, "month": null},
+                    "link": {"href": "", "tooltipString": ""},
+                    "locales": {
+                        "en": {"title": "{{GCP}}", "text": "Deploying and managing cloud infrastructure on Google Cloud Platform."}
+                    }
+                },
+                {
+                    "id": 7,
+                    "img": "",
+                    "faIcon": "fa-solid fa-database",
+                    "faIconColors": {"bg": "#336791", "fill": "#FFFFFF"},
+                    "date": {"year": null, "month": null},
+                    "link": {"href": "", "tooltipString": ""},
+                    "locales": {
+                        "en": {"title": "{{SQL}}", "text": "Database design, query optimization, and data management."}
+                    }
+                },
+                {
+                    "id": 8,
+                    "img": "",
+                    "faIcon": "fa-brands fa-java",
+                    "faIconColors": {"bg": "#007396", "fill": "#FFFFFF"},
+                    "date": {"year": null, "month": null},
+                    "link": {"href": "", "tooltipString": ""},
+                    "locales": {
+                        "en": {"title": "{{Java}}", "text": "Object-oriented design and system architecture fundamentals."}
+                    }
+                },
+                {
+                    "id": 9,
+                    "img": "",
+                    "faIcon": "fa-solid fa-hashtag",
+                    "faIconColors": {"bg": "#68217A", "fill": "#FFFFFF"},
+                    "date": {"year": null, "month": null},
+                    "link": {"href": "", "tooltipString": ""},
+                    "locales": {
+                        "en": {"title": "{{C#}}", "text": "OOP principles and .NET application development background."}
                     }
                 }
             ]
