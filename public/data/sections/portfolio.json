@@ -199,6 +199,74 @@
                             ]
                         }
                     }
+                },
+                {
+                    "id": 5,
+                    "categoryId": "category_utilities",
+                    "img": "",
+                    "faIcon": "fa-solid fa-lungs",
+                    "faIconColors": {
+                        "bg": "#2E86AB",
+                        "fill": "#FFFFFF"
+                    },
+                    "preview": {
+                        "links": [
+                            {
+                                "href": "https://github.com/zamin0411/chest-xray",
+                                "tooltipString": "see_on_github",
+                                "faIcon": "fa-brands fa-github"
+                            }
+                        ],
+                        "screenshots": [],
+                        "screenshotsAspectRatio": "",
+                        "youtubeVideo": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "title": "Chest X-Ray API",
+                            "text": "A <b>medical diagnosis support API</b> built with <b>Go Fiber</b>, providing endpoints for doctor management, patient medical records, and X-ray image processing for diagnosis assistance.",
+                            "tags": [
+                                "Golang",
+                                "Go Fiber",
+                                "REST API",
+                                "Docker"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "id": 6,
+                    "categoryId": "category_web",
+                    "img": "",
+                    "faIcon": "fa-solid fa-leaf",
+                    "faIconColors": {
+                        "bg": "#4CAF50",
+                        "fill": "#FFFFFF"
+                    },
+                    "preview": {
+                        "links": [
+                            {
+                                "href": "https://github.com/zamin0411/HappyVege",
+                                "tooltipString": "see_on_github",
+                                "faIcon": "fa-brands fa-github"
+                            }
+                        ],
+                        "screenshots": [],
+                        "screenshotsAspectRatio": "",
+                        "youtubeVideo": ""
+                    },
+                    "locales": {
+                        "en": {
+                            "title": "HappyVege",
+                            "text": "A <b>vegetarian food e-commerce website</b> built with <b>Java JSP</b>, featuring product browsing, shopping cart, admin management panel, and order processing.",
+                            "tags": [
+                                "Java",
+                                "JSP",
+                                "CSS",
+                                "E-Commerce"
+                            ]
+                        }
+                    }
                 }
             ]
         }
