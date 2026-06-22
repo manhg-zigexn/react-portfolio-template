@@ -14,7 +14,7 @@ const ITEMS = [
 
 describe('filterPortfolioItems', () => {
     it('returns all items when query is empty', () => {
-        expect(filterPortfolioItems(ITEMS, '')).toHaveLength(3)
+        expect(filterPortfolioItems(ITEMS, '')).toHaveLength(99)
         expect(filterPortfolioItems(ITEMS, '   ')).toHaveLength(3)
     })
 
