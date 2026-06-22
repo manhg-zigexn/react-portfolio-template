@@ -1,57 +1,53 @@
 {
-    "name": "Mark Choi",
-
+    "name": "Hồ Gia Mẫn",
     "profilePictureUrl": "images/pictures/profile-picture.jpg",
     "resumePdfUrl": "",
-
     "statusCircleVisible": true,
     "statusCircleVariant": "available",
     "statusCircleHoverMessage": "status_message_available_for_freelance",
-
     "locales": {
         "en": {
-            "localized_name": "Mark Choi",
-            "localized_name_stylized": " [[Mark {{Choi}}]]",
-            "status_message_available_for_freelance": "Available for freelance!",
+            "localized_name": "Ho Gia Man",
+            "localized_name_stylized": "[[Ho Gia {{Man}}]]",
+            "status_message_available_for_freelance": "Available for new opportunities!",
             "roles": [
+                "Fullstack Engineer",
                 "Backend Developer",
-                "Frontend Developer",
-                "DevOps Engineer",
-                "UX Designer"
+                "PHP Developer",
+                "Golang Engineer"
             ],
-            "name_pronunciation_ipa": "/mark chwe/",
-            "name_pronunciation_audio_url": "audio/english-name-pronunciation.mp3"
+            "name_pronunciation_ipa": "/hɔː ɣɪə mɐn/",
+            "name_pronunciation_audio_url": ""
         },
         "es": {
-            "status_message_available_for_freelance": "¡Disponible para freelance!",
+            "status_message_available_for_freelance": "¡Disponible para nuevas oportunidades!",
             "roles": [
+                "Ingeniero Fullstack",
                 "Desarrollador Backend",
-                "Desarrollador Frontend",
-                "Ingeniero DevOps",
-                "Diseñador UX"
+                "Desarrollador PHP",
+                "Ingeniero Golang"
             ]
         },
         "fr": {
-            "status_message_available_for_freelance": "Disponible pour freelance !",
+            "status_message_available_for_freelance": "Disponible pour de nouvelles opportunités !",
             "roles": [
+                "Ingénieur Fullstack",
                 "Développeur Backend",
-                "Développeur Frontend",
-                "Ingénieur DevOps",
-                "Designer UX"
+                "Développeur PHP",
+                "Ingénieur Golang"
             ]
         },
         "ko": {
-            "localized_name": "최민석",
-            "localized_name_stylized": "{{최}}민석",
-            "status_message_available_for_freelance": "프리랜스 가능합니다!",
+            "localized_name": "호자만",
+            "localized_name_stylized": "호자{{만}}",
+            "status_message_available_for_freelance": "새로운 기회를 찾고 있습니다!",
             "roles": [
+                "풀스택 엔지니어",
                 "백엔드 개발자",
-                "프론트엔드 개발자",
-                "데브옵스 엔지니어",
-                "UX 디자이너"
+                "PHP 개발자",
+                "Golang 엔지니어"
             ],
-            "name_pronunciation_ipa": "/chwe min-seok/",
-            "name_pronunciation_audio_url": "audio/korean-name-pronunciation.mp3"
+            "name_pronunciation_ipa": "/hɔː ɣɪə mɐn/"
         }
     }
 }

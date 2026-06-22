@@ -93,3 +93,104 @@ div.article-portfolio-item-body {
 div.article-portfolio-item-footer {
     margin-top: 10px;
 }
+
+/** ---------- SEARCH BAR ---------------- */
+div.article-portfolio-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    background-color: var(--theme-boards-background);
+    border-radius: $standard-border-radius;
+    border: 1px solid var(--theme-texts-light-2);
+    transition: border-color 0.2s ease;
+
+    &:focus-within {
+        border-color: var(--theme-primary);
+    }
+
+    @include media-breakpoint-down(sm) {
+        width: 100%;
+    }
+}
+
+span.article-portfolio-search-icon {
+    flex-shrink: 0;
+    padding: 0 10px 0 14px;
+    color: var(--theme-texts-light-2);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+input.article-portfolio-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--theme-texts-light-1);
+    font-size: 0.85rem;
+    padding: 10px 4px;
+
+    &::placeholder {
+        color: var(--theme-texts-light-2);
+        opacity: 0.75;
+    }
+
+    /* remove native search cancel button */
+    &::-webkit-search-cancel-button {
+        display: none;
+    }
+}
+
+button.article-portfolio-search-clear {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--theme-texts-light-2);
+    padding: 0 12px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: color 0.15s ease;
+
+    &:hover {
+        color: var(--theme-primary);
+    }
+}
+
+/** ---------- EMPTY STATE ---------------- */
+div.article-portfolio-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--theme-texts-light-2);
+
+    i.article-portfolio-empty-state-icon {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+        opacity: 0.5;
+    }
+
+    p.article-portfolio-empty-state-text {
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+    }
+
+    button.article-portfolio-empty-state-reset {
+        font-size: 0.8rem;
+        color: var(--theme-primary);
+        border: 1px solid var(--theme-primary);
+        border-radius: $standard-border-radius;
+        padding: 6px 16px;
+
+        &:hover {
+            background-color: var(--theme-primary);
+            color: var(--theme-background);
+        }
+    }
+}
